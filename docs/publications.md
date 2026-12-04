@@ -13,7 +13,7 @@ Browse our research publications of the last few years.
 
 **At a glance**
 
-- :material-file-document: **69** journal articles
+- :material-file-document: **70** journal articles
 - :material-file-clock-outline: **6** preprints
 - :material-school: **5** PhD dissertations
 - :material-book-open-variant: **10** Master's theses
@@ -37,6 +37,7 @@ Browse our research publications of the last few years.
 
 ### 2026
 
+- Arndt, Daniel, Bangerth, Wolfgang, Blais, Bruno, Fehling, Marc, Gassmöller, Rene, Heister, Timo, Heltai, Luca, Ivannikov, V, Kronbichler, Martin, Maier, Matthias. **The deal.II library, Version 9.8.** *Journal of Numerical Mathematics*, 2026.
 - Guévremont, Olivier, Gazil, Olivier, Galli, Federico, Virgilio, Nick, Blais, Bruno. **Surface-access limitation in catalytic porous monoliths: Performance diagnosis using pore-resolved CFD.** *Chemical Engineering Journal*, 180249, 2026.
 - Abda, Mohammed, Berthet, Lucas, Hamedi, Mohsen, Hibatullah, Dani, Piollet, Elsa, Blake, Christopher, Blais, Bruno, Gosselin, Frédérick P. **The finite element neural network method to simulate two dimensional partial differential equations and perform parameter identification.** *Scientific Reports*, 2026.
 - Klassen, Darius, Pouchet, Catherine, Simon, William, Smith, Isabella, Lemoine, Noémie, Blais, Bruno, Larose, Mikaël, Chouinard, Gérald, Karthikeyan, Adya, Dumont, Marie-Josée, Tavares, Jason R. **Pheromones Impregnated on Porous PLA Fibers for Integrated Pest Management.** *Journal of Polymers and the Environment*, 34(5), 99, 2026.
