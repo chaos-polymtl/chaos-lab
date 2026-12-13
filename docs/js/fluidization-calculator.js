@@ -8,19 +8,9 @@
   "use strict";
 
   // Import from shared modules
-  const {
-    GRAVITY,
-    reynoldsNumber,
-    particleWeight,
-    dragForce,
-    sphereCrossSection,
-    stokesTerminalVelocity,
-    newtonRaphson,
-    validatePositive,
-    safeValue,
-  } = window.PhysicsUtils;
+  const { GRAVITY, validatePositive } = window.PhysicsUtils;
 
-  const { computeHinderedCd, getModelLabel } = window.DragModels;
+  const { computeHinderedForce, getModelLabel } = window.DragModels;
 
   const {
     linspace,
@@ -36,7 +26,6 @@
 
   const CONFIG = {
     expansionSteps: 100,
-    voidageMin: 0.35,
     voidageMax: 0.9,
     solidsMin: 0.0,
     solidsMax: 0.7,
@@ -89,44 +78,50 @@
   // ============================================================================
 
   /**
-   * Calculate drag force using hindered drag model.
+   * Archimedes number Ar = rho_f (rho_p - rho_f) g d^3 / mu^2.
    * @param {Object} params - Fluid/particle parameters
-   * @param {number} slip - Slip velocity [m/s]
-   * @param {number} epsilon - Voidage [-]
-   * @param {string} modelId - Drag model identifier
-   * @returns {number} Drag force [N]
+   * @returns {number} Archimedes number [-]
    */
-  function computeHinderedDragForce(params, slip, epsilon, modelId) {
-    const { rhoF, mu, D } = params;
-    const Re = safeValue(reynoldsNumber(rhoF, slip, D, mu), 1e-12);
-    const Cd = computeHinderedCd(Re, epsilon, modelId);
-    return dragForce(rhoF, Cd, D, slip);
+  function archimedesNumber(params) {
+    const { rhoP, rhoF, mu, D } = params;
+    return (rhoF * (rhoP - rhoF) * GRAVITY * D * D * D) / (mu * mu);
   }
 
   /**
-   * Solve for slip velocity at a given voidage using Newton-Raphson.
-   * At equilibrium: drag force = particle weight
+   * Solve the fluidized-bed equilibrium for the superficial Reynolds number.
+   * Total fluid force = net weight  <=>  F(Re, eps) * Re = Ar / 18,
+   * with F = F_tot / (3 pi mu d U) and Re = rho_f U d / mu (see drag-models.js).
+   * F * Re increases monotonically with Re, so bisection in log(Re) is robust.
    * @param {Object} params - Fluid/particle parameters
    * @param {number} epsilon - Voidage [-]
    * @param {string} modelId - Drag model identifier
-   * @returns {number} Slip velocity [m/s]
+   * @returns {number} Superficial particle Reynolds number [-]
    */
-  function solveSlipVelocity(params, epsilon, modelId) {
-    const { rhoP, rhoF, mu, D } = params;
-    const weight = particleWeight(rhoP, rhoF, D);
+  function solveSuperficialRe(params, epsilon, modelId) {
+    const target = archimedesNumber(params) / 18.0;
+    let lo = 1e-10;
+    let hi = 1e8;
+    for (let i = 0; i < 200 && hi / lo > 1 + 1e-12; i++) {
+      const mid = Math.sqrt(lo * hi);
+      if (computeHinderedForce(mid, epsilon, modelId) * mid > target) {
+        hi = mid;
+      } else {
+        lo = mid;
+      }
+    }
+    return Math.sqrt(lo * hi);
+  }
 
-    // Initial guess from Stokes law, adjusted for voidage
-    const stokesGuess = stokesTerminalVelocity(rhoP, rhoF, D, mu);
-    const initialGuess = Math.max(1e-5, stokesGuess / Math.max(epsilon, 0.2));
-
-    // Force balance: F_drag - W = 0
-    const forceBalance = (v) =>
-      computeHinderedDragForce(params, v, epsilon, modelId) - weight;
-
-    return newtonRaphson(forceBalance, initialGuess, {
-      maxStep: 0.1,
-      minValue: 1e-5,
-    });
+  /**
+   * Superficial velocity at equilibrium for a given voidage.
+   * @param {Object} params - Fluid/particle parameters
+   * @param {number} epsilon - Voidage [-]
+   * @param {string} modelId - Drag model identifier
+   * @returns {number} Superficial velocity U [m/s]
+   */
+  function solveSuperficialVelocity(params, epsilon, modelId) {
+    const { rhoF, mu, D } = params;
+    return (solveSuperficialRe(params, epsilon, modelId) * mu) / (rhoF * D);
   }
 
   // ============================================================================
@@ -141,15 +136,14 @@
    * @returns {Object} Arrays of superficial velocities and H/H0 ratios
    */
   function computeExpansionData(params, epsilon0, modelId) {
-    const epsMin = Math.max(epsilon0, CONFIG.voidageMin);
-    const epsilons = linspace(epsMin, CONFIG.voidageMax, CONFIG.expansionSteps);
+    const epsMax = Math.max(CONFIG.voidageMax, epsilon0);
+    const epsilons = linspace(epsilon0, epsMax, CONFIG.expansionSteps);
 
     const superficial = [];
     const ratios = [];
 
     for (const eps of epsilons) {
-      const slip = solveSlipVelocity(params, eps, modelId);
-      const U = eps * slip;
+      const U = solveSuperficialVelocity(params, eps, modelId);
       const ratio = (1.0 - epsilon0) / (1.0 - eps);
 
       superficial.push(U);
@@ -177,10 +171,9 @@
 
     for (const phi of solidFractions) {
       const eps = 1.0 - phi;
-      const slip = solveSlipVelocity(params, eps, modelId);
 
       solids.push(phi);
-      velocities.push(eps * slip);
+      velocities.push(solveSuperficialVelocity(params, eps, modelId));
     }
 
     return { solids, velocities };
@@ -334,7 +327,11 @@
     const epsilon0 = parseFloat(el.inputs.epsilon0.value);
 
     // Validate inputs
-    if (!validatePositive([D, rhoP, rhoF, mu, epsilon0]) || epsilon0 >= 1) {
+    if (
+      !validatePositive([D, rhoP, rhoF, mu, epsilon0]) ||
+      epsilon0 >= 1 ||
+      rhoP <= rhoF
+    ) {
       displayInvalidInput();
       return;
     }
@@ -346,9 +343,9 @@
 
     // Compute results for each model
     const results = modelIds.map((model) => {
-      const slip = solveSlipVelocity(params, epsilon0, model);
-      const umf = epsilon0 * slip;
-      const Rep = reynoldsNumber(rhoF, slip, D, mu);
+      const Rep = solveSuperficialRe(params, epsilon0, model);
+      const umf = (Rep * mu) / (rhoF * D);
+      const slip = umf / epsilon0;
       return { model, slip, umf, Rep };
     });
 

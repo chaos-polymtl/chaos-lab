@@ -155,7 +155,7 @@
 
     const layout = createLayout({
       xTitle: "Re",
-      yTitle: "C\u2091", // C_D with subscript
+      yTitle: "C<sub>D</sub>",
       height: 300,
       logX: true,
       logY: true,

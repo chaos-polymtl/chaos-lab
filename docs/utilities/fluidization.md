@@ -9,6 +9,8 @@ hide:
 
 Estimate the minimum fluidization velocity from hindered-drag correlations. Visualize how the bed expands with superficial gas/liquid velocity (top graph) or what is the equilibrium superficial velocity as a function of the bed voidage (bottom graph).
 
+The equilibrium is the force balance of a homogeneous fluidized bed: drag plus pressure-gradient force equals the buoyant weight of a particle. The correlations are written in terms of the superficial particle Reynolds number Re = ρ<sub>f</sub> U d<sub>p</sub> / μ, using the same formulas as the drag models of [Lethe](https://github.com/chaos-polymtl/lethe).
+
 <div id="fluidization-tool" class="tool-card">
   <div class="tool-layout">
     <!-- Left: inputs -->
@@ -65,7 +67,7 @@ Estimate the minimum fluidization velocity from hindered-drag correlations. Visu
 
         <label>
           <input type="checkbox" name="mf_drag_model" value="rong">
-          Rong et al. (2015)
+          Rong et al. (2013)
         </label>
 
         <label>
@@ -75,7 +77,7 @@ Estimate the minimum fluidization velocity from hindered-drag correlations. Visu
       </fieldset>
 
     <div id="mf-model-note" class="model-note">
-      Beetstra et al. (2007)
+      Tenneti (2011)
     </div>
     </div>
   </div>
@@ -87,11 +89,11 @@ Estimate the minimum fluidization velocity from hindered-drag correlations. Visu
       <span class="result-value"><span id="mf-umf">–</span> m/s</span>
     </div>
     <div class="result-line">
-      <span class="result-label">Slip velocity at U<sub>mf</sub></span>
+      <span class="result-label">Interstitial slip velocity U<sub>mf</sub> / ε<sub>0</sub></span>
       <span class="result-value"><span id="mf-slip">–</span> m/s</span>
     </div>
     <div class="result-line">
-      <span class="result-label">Particle Re at U<sub>mf</sub></span>
+      <span class="result-label">Particle Re at U<sub>mf</sub> (ρ<sub>f</sub> U<sub>mf</sub> d<sub>p</sub> / μ)</span>
       <span class="result-value"><span id="mf-rep">–</span></span>
     </div>
   </div>

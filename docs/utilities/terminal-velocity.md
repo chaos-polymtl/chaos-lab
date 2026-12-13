@@ -60,7 +60,7 @@ This utility calculates the terminal velocity, Reynolds number and drag coeffici
         
         <label>
           <input type="radio" name="drag_model" value="clift-grace-weber">
-          Clift–Grace–Weber (2005)
+          Clift–Grace–Weber (1978)
         </label>
       </fieldset>
 
