@@ -230,7 +230,88 @@
         return ((baseDragCoefficient(Re) * Re) / 24.0) * Math.pow(eps, -4.65);
       },
     },
+
+    ergun: {
+      id: "ergun",
+      label: "Ergun (1952)",
+      compute(Re, eps) {
+        // Ergun (1952) packed-bed pressure drop, -dp/dz = n F_tot
+        return (150.0 * (1.0 - eps) + 1.75 * Re) / (18.0 * eps * eps * eps);
+      },
+    },
+
+    gidaspow: {
+      id: "gidaspow",
+      label: "Gidaspow (1994)",
+      compute(Re, eps) {
+        // Gidaspow (1994): Wen-Yu for eps > 0.8, Ergun otherwise (as in Lethe)
+        return eps > 0.8
+          ? hinderedModels["wen-yu"].compute(Re, eps)
+          : hinderedModels.ergun.compute(Re, eps);
+      },
+    },
+
+    "koch-hill": {
+      id: "koch-hill",
+      label: "Koch-Hill (2001)",
+      compute(Re, eps) {
+        // Koch & Hill (2001), Annu. Rev. Fluid Mech. 33, 619, in the form of
+        // Benyahia et al. (2006) with Re on the diameter (hence 0.5 f3 Re).
+        // Total-force correlation: F_d = eps * F_tot (as in Lethe).
+        const phi = 1.0 - eps;
+        let f0;
+        if (phi < 0.4) {
+          const phiLogPhi = phi > 0 ? phi * Math.log(phi) : 0.0;
+          f0 =
+            (1.0 + 3.0 * Math.sqrt(phi / 2.0) + (135.0 / 64.0) * phiLogPhi + 16.14 * phi) /
+            (1.0 + 0.681 * phi - 8.48 * phi * phi + 8.16 * phi * phi * phi);
+        } else {
+          f0 = (10.0 * phi) / (eps * eps * eps);
+        }
+        const f3 = 0.0673 + 0.212 * phi + 0.0232 / Math.pow(eps, 5);
+        return f0 + 0.5 * f3 * Re;
+      },
+    },
+
+    "richardson-zaki": {
+      id: "richardson-zaki",
+      label: "Richardson-Zaki (1954)",
+      // Empirical expansion law U = U_t eps^n, not a drag law: solved directly.
+      solveRe(Ar, eps) {
+        // Single-particle terminal Reynolds number with Schiller-Naumann
+        const Ret = bisectEquilibriumRe(
+          (Re) => (baseDragCoefficient(Re) * Re) / 24.0,
+          Ar
+        );
+        // Rowe (1987) fit of the Richardson-Zaki exponent
+        const r = Math.pow(Ret, 0.75);
+        const n = (4.7 + 0.41 * r) / (1.0 + 0.175 * r);
+        return Ret * Math.pow(eps, n);
+      },
+    },
   };
+
+  /**
+   * Solve F(Re) * Re = Ar / 18 for Re by bisection in log(Re).
+   * F * Re increases monotonically with Re for all models.
+   * @param {Function} F - Normalized force as a function of Re
+   * @param {number} Ar - Archimedes number
+   * @returns {number} Superficial particle Reynolds number
+   */
+  function bisectEquilibriumRe(F, Ar) {
+    const target = Ar / 18.0;
+    let lo = 1e-10;
+    let hi = 1e8;
+    for (let i = 0; i < 200 && hi / lo > 1 + 1e-12; i++) {
+      const mid = Math.sqrt(lo * hi);
+      if (F(mid) * mid > target) {
+        hi = mid;
+      } else {
+        lo = mid;
+      }
+    }
+    return Math.sqrt(lo * hi);
+  }
 
   // ============================================================================
   // API Functions
@@ -275,7 +356,22 @@
   function computeHinderedForce(Re, epsilon, modelId) {
     const eps = Math.min(Math.max(epsilon, 1e-4), 1.0);
     const model = hinderedModels[modelId] || hinderedModels["wen-yu"];
-    return model.compute(safeValue(Re), eps);
+    return model.compute ? model.compute(safeValue(Re), eps) : NaN;
+  }
+
+  /**
+   * Superficial Reynolds number of a homogeneous fluidized bed in equilibrium:
+   * total fluid force = buoyant weight, i.e. F(Re, eps) * Re = Ar / 18.
+   * @param {number} Ar - Archimedes number rho_f (rho_p - rho_f) g d^3 / mu^2
+   * @param {number} epsilon - Voidage
+   * @param {string} modelId - Model identifier
+   * @returns {number} Superficial particle Reynolds number rho_f U d / mu
+   */
+  function solveEquilibriumRe(Ar, epsilon, modelId) {
+    const eps = Math.min(Math.max(epsilon, 1e-4), 1.0);
+    const model = hinderedModels[modelId] || hinderedModels["wen-yu"];
+    if (model.solveRe) return model.solveRe(Ar, eps);
+    return bisectEquilibriumRe((Re) => model.compute(Re, eps), Ar);
   }
 
   /**
@@ -326,6 +422,7 @@
     getHinderedModel,
     computeSingleParticleCd,
     computeHinderedForce,
+    solveEquilibriumRe,
     getSingleParticleModelIds,
     getHinderedModelIds,
     getModelLabel,

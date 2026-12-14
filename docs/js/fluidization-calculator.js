@@ -10,7 +10,7 @@
   // Import from shared modules
   const { GRAVITY, validatePositive } = window.PhysicsUtils;
 
-  const { computeHinderedForce, getModelLabel } = window.DragModels;
+  const { solveEquilibriumRe, getModelLabel } = window.DragModels;
 
   const {
     linspace,
@@ -91,25 +91,13 @@
    * Solve the fluidized-bed equilibrium for the superficial Reynolds number.
    * Total fluid force = net weight  <=>  F(Re, eps) * Re = Ar / 18,
    * with F = F_tot / (3 pi mu d U) and Re = rho_f U d / mu (see drag-models.js).
-   * F * Re increases monotonically with Re, so bisection in log(Re) is robust.
    * @param {Object} params - Fluid/particle parameters
    * @param {number} epsilon - Voidage [-]
    * @param {string} modelId - Drag model identifier
    * @returns {number} Superficial particle Reynolds number [-]
    */
   function solveSuperficialRe(params, epsilon, modelId) {
-    const target = archimedesNumber(params) / 18.0;
-    let lo = 1e-10;
-    let hi = 1e8;
-    for (let i = 0; i < 200 && hi / lo > 1 + 1e-12; i++) {
-      const mid = Math.sqrt(lo * hi);
-      if (computeHinderedForce(mid, epsilon, modelId) * mid > target) {
-        hi = mid;
-      } else {
-        lo = mid;
-      }
-    }
-    return Math.sqrt(lo * hi);
+    return solveEquilibriumRe(archimedesNumber(params), epsilon, modelId);
   }
 
   /**
@@ -202,6 +190,7 @@
         y: data.ratios,
         name: label,
         colorIndex: idx,
+        dash: idx >= 6 ? "dash" : undefined,
         hoverTemplate: `${label}<br>U = %{x:.3g} m/s<br>H/H\u2080 = %{y:.3g}<extra></extra>`,
       });
     });
@@ -233,6 +222,7 @@
         y: data.velocities,
         name: label,
         colorIndex: idx,
+        dash: idx >= 6 ? "dash" : undefined,
         hoverTemplate: `${label}<br>\u03C6 = %{x:.3f}<br>U = %{y:.3g} m/s<extra></extra>`,
       });
     });

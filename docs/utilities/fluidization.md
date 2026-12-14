@@ -74,10 +74,30 @@ The equilibrium is the force balance of a homogeneous fluidized bed: drag plus p
           <input type="checkbox" name="mf_drag_model" value="wen-yu">
           Wen–Yu (1966)
         </label>
+
+        <label>
+          <input type="checkbox" name="mf_drag_model" value="ergun" checked>
+          Ergun (1952)
+        </label>
+
+        <label>
+          <input type="checkbox" name="mf_drag_model" value="gidaspow">
+          Gidaspow (1994)
+        </label>
+
+        <label>
+          <input type="checkbox" name="mf_drag_model" value="koch-hill">
+          Koch–Hill (2001)
+        </label>
+
+        <label>
+          <input type="checkbox" name="mf_drag_model" value="richardson-zaki">
+          Richardson–Zaki (1954)
+        </label>
       </fieldset>
 
     <div id="mf-model-note" class="model-note">
-      Tenneti (2011)
+      Tenneti (2011)<br>Ergun (1952)
     </div>
     </div>
   </div>

@@ -138,6 +138,7 @@
       line: {
         color: options.color || getColor(options.colorIndex || 0),
         width: options.width || 3,
+        dash: options.dash || "solid",
       },
     };
 
