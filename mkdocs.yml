@@ -32,6 +32,9 @@ extra_javascript:
   - js/hpc-cost-calculator.js
   - js/dem-contact-calculator.js
   - js/stokes-number-calculator.js
+  - js/cfd-dem-stability-calculator.js
+  - js/geldart-calculator.js
+  - js/yplus-calculator.js
   - js/publications-chart.js
 
 # Repository
@@ -92,6 +95,9 @@ nav:
       - HPC job cost calculator: utilities/hpc-cost.md
       - DEM Rayleigh time & contact overlap: utilities/dem-contact.md
       - Stokes number calculator: utilities/stokes-number.md
+      - CFD-DEM coupling stability: utilities/cfd-dem-stability.md
+      - Geldart powder classification: utilities/geldart.md
+      - y+ first-cell height: utilities/yplus.md
 
 # Extensions
 markdown_extensions:

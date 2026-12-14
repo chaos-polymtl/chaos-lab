@@ -277,3 +277,45 @@
   color: var(--md-default-fg-color--light);
   margin-top: 0.55rem;
 }
+
+/* Select boxes in stat tools (drag model, geometry, ...) */
+.stat-tool .calc-field select {
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stat-tool .calc-field select:focus {
+  outline: none;
+  border-color: var(--md-accent-fg-color);
+}
+
+/* Status colours (CFD-DEM stability, Geldart group, ...) */
+.stat-tool .calc-value.cs-ok {
+  color: #1b9e77;
+}
+
+.stat-tool .calc-value.cs-warn {
+  color: #e6ab02;
+}
+
+.stat-tool .calc-value.cs-bad {
+  color: #d95f02;
+}
+
+/* Compact variant: smaller values (scientific notation fits on one line) and
+   captions in normal case so physics symbols (ρ, μ, Δt_fp) are not mangled. */
+.stat-tool.compact .calc-value {
+  font-size: 1.45rem;
+}
+
+.stat-tool.compact .calc-caption {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}

@@ -55,6 +55,33 @@ A collection of small interactive tools for quick engineering calculations. Sele
 
     [:octicons-arrow-right-24: Open](stokes-number.md)
 
+-   :material-sync:{ .lg .middle } &nbsp;**CFD–DEM coupling stability**
+
+    ---
+
+    Compute the largest stable time step of an explicit fluid–particle drag
+    coupling, following Blais et al. (2016), with a re-derivation.
+
+    [:octicons-arrow-right-24: Open](cfd-dem-stability.md)
+
+-   :material-grain:{ .lg .middle } &nbsp;**Geldart powder classification**
+
+    ---
+
+    Find the Geldart group (C, A, B or D) of a gas-fluidized powder from its
+    size and density.
+
+    [:octicons-arrow-right-24: Open](geldart.md)
+
+-   :material-wall:{ .lg .middle } &nbsp;**y⁺ first-cell height**
+
+    ---
+
+    Estimate the first mesh point distance from the wall for a target y⁺, for
+    a flat plate or a pipe.
+
+    [:octicons-arrow-right-24: Open](yplus.md)
+
 -   :material-server:{ .lg .middle } &nbsp; **Cluster core-year consumption**
 
     ---
