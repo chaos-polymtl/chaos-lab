@@ -146,8 +146,8 @@
     const rows = epsilons.map((eps) => computeLimits({ ...p, eps }));
 
     const series = [
-      { key: "dtFp", name: "Δt<sub>fp</sub> (Eq. 15)" },
-      { key: "dtPf", name: "Δt<sub>pf</sub> (Eq. 16)" },
+      { key: "dtFp", name: "Δt<sub>fp</sub> particle side" },
+      { key: "dtPf", name: "Δt<sub>pf</sub> fluid side" },
       { key: "dtCrit", name: "Δt<sub>crit</sub> re-derived" },
     ];
     const traces = series.map((ser, idx) =>

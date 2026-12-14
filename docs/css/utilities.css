@@ -340,8 +340,44 @@
   gap: 0.8rem 1rem;
 }
 
+.stat-tool.compact .calc-field label {
+  margin-bottom: 0.3rem;
+}
+
+.stat-tool.compact .calc-name {
+  font-size: 0.78rem;
+}
+
+.stat-tool.compact .calc-sym {
+  font-size: 0.72rem;
+}
+
 .stat-tool.compact .calc-field input[type="number"],
 .stat-tool.compact .calc-field select {
-  padding: 0.45rem 0.7rem;
-  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  height: 2.2rem;
+}
+
+.stat-tool.compact .calc-field select {
+  padding-right: 1.6rem;
+  text-overflow: ellipsis;
+}
+
+/* A field that spans two grid columns (long select labels) */
+@media screen and (min-width: 30em) {
+  .stat-tool .calc-field.wide {
+    grid-column: span 2;
+  }
+}
+
+/* Formula under a result tile: shows how the value is computed */
+.stat-tool .calc-formula {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-style: italic;
 }
