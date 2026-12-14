@@ -11,6 +11,7 @@ hide:
     alt="CHAOS logo"
     style="height:80px;margin-left:1rem;"
     class="chaos-logo">
+  </span>
 </h1>
 
 <style>
@@ -27,10 +28,10 @@ CHAOS (Chemical engineering High-performance Analysis, Optimization and Simulati
 
 <p style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; margin: 0;">
   <span style="flex: 1 1 250px; min-width: 250px;">
-    The CHAOS laboratory is part of the Department of Chemical Engineering of Polytechnique Montréal.
+    The CHAOS Laboratory is part of the Department of Chemical Engineering of Polytechnique Montréal.
     We are one of the few chemical engineering laboratories in Canada dedicated to developing
     software and algorithms optimized for modern high-performance computing architectures,
-    positioning it at the forefront of technological innovation.
+    positioning us at the forefront of technological innovation.
   </span>
 
   <img
@@ -68,7 +69,7 @@ CHAOS (Chemical engineering High-performance Analysis, Optimization and Simulati
 
 ## Latest News
 
-Stay tuned for updates on our latest research, publications, and events. Visit our [News](news.md) pages.
+Stay tuned for updates on our latest research, publications, and events. Visit our [News](news.md) page.
 
 ## Get Involved
 
