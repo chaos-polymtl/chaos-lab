@@ -74,7 +74,7 @@
     };
   }
 
-  const fmt = (v) => (Number.isFinite(v) ? v.toExponential(3) : "–");
+  const fmt = (v) => (Number.isFinite(v) ? v.toExponential(2) : "–");
 
   function update() {
     const el = getElements();

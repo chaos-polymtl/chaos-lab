@@ -78,11 +78,6 @@ and compares it with a re-derivation that includes both phases at once and the n
       <div class="calc-caption">Fluid side Δt<sub>pf</sub> (Eq. 16)</div>
     </div>
     <div class="calc-stat">
-      <div class="calc-value"><span id="cs-dtpaper">–</span></div>
-      <div class="calc-unit">s</div>
-      <div class="calc-caption">Coupling limit, Eq. 17</div>
-    </div>
-    <div class="calc-stat">
       <div class="calc-value"><span id="cs-dtcrit">–</span></div>
       <div class="calc-unit">s</div>
       <div class="calc-caption">Re-derived stability limit Δt<sub>crit</sub></div>

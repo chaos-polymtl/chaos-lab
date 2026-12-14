@@ -311,11 +311,37 @@
 /* Compact variant: smaller values (scientific notation fits on one line) and
    captions in normal case so physics symbols (ρ, μ, Δt_fp) are not mangled. */
 .stat-tool.compact .calc-value {
-  font-size: 1.45rem;
+  font-size: 1.1rem;
+}
+
+.stat-tool.compact .calc-results {
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.stat-tool.compact .calc-stat {
+  flex: 1 1 140px;
+  padding: 0.6rem 0.6rem;
+}
+
+.stat-tool.compact .calc-unit {
+  font-size: 0.78rem;
+  margin-top: 0.1rem;
 }
 
 .stat-tool.compact .calc-caption {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
+  margin-top: 0.3rem;
+}
+
+.stat-tool.compact .calc-form {
+  gap: 0.8rem 1rem;
+}
+
+.stat-tool.compact .calc-field input[type="number"],
+.stat-tool.compact .calc-field select {
+  padding: 0.45rem 0.7rem;
+  font-size: 1rem;
 }

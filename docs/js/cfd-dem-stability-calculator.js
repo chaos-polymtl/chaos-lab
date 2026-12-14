@@ -103,7 +103,6 @@
       outputs: {
         dtFp: $("cs-dtfp"),
         dtPf: $("cs-dtpf"),
-        dtPaper: $("cs-dtpaper"),
         dtCrit: $("cs-dtcrit"),
         dtCfl: $("cs-dtcfl"),
         re: $("cs-re"),
@@ -115,7 +114,7 @@
     };
   }
 
-  const fmt = (v) => (Number.isFinite(v) ? v.toExponential(3) : "–");
+  const fmt = (v) => (Number.isFinite(v) ? v.toExponential(2) : "–");
   const fmtShort = (v) =>
     Number.isFinite(v) ? v.toLocaleString(undefined, { maximumSignificantDigits: 3 }) : "–";
 
@@ -149,7 +148,6 @@
     const series = [
       { key: "dtFp", name: "Δt<sub>fp</sub> (Eq. 15)" },
       { key: "dtPf", name: "Δt<sub>pf</sub> (Eq. 16)" },
-      { key: "dtPaper", name: "min, Eq. 17" },
       { key: "dtCrit", name: "Δt<sub>crit</sub> re-derived" },
     ];
     const traces = series.map((ser, idx) =>
@@ -209,7 +207,6 @@
     const o = el.outputs;
     o.dtFp.textContent = fmt(lim.dtFp);
     o.dtPf.textContent = fmt(lim.dtPf);
-    o.dtPaper.textContent = fmt(lim.dtPaper);
     o.dtCrit.textContent = fmt(lim.dtCrit);
     o.re.textContent = fmt(lim.Re);
     o.s.textContent = fmtShort(lim.s);
