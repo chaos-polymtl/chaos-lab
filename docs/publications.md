@@ -13,8 +13,8 @@ Browse our research publications of the last few years.
 
 **At a glance**
 
-- :material-file-document: **70** journal articles
-- :material-file-clock-outline: **7** preprints
+- :material-file-document: **71** journal articles
+- :material-file-clock-outline: **6** preprints
 - :material-school: **5** PhD dissertations
 - :material-book-open-variant: **10** Master's theses
 
@@ -29,12 +29,15 @@ Browse our research publications of the last few years.
 - Papillon-Laroche, Hélène, Alphonius, Amishga, Schreter-Fleischhacker, Magdalena, Harvey, Jean-Philippe, Blais, Bruno. **Geometric Reinitialization for Capillary Flows: a Comparative Study with State-of-the-Art Conservative Level-Set Methods.** *arXiv preprint* arXiv:2602.00275, 2026.
 - Gaboriault, Olivier, Succar, Antonella, Delêtre, Cléo, Timercan, Anatolie, Pelletier, Roger, Melancon, David, Blais, Bruno. **From Angle of Repose to Heap Morphology: Full-Field Calibration of DEM for Granular Powders.** *arXiv preprint* arXiv:2605.09371, 2026.
 - Campos, Bruna, Munch, Peter, Ferreira, Victor Oliveira, Boffito, Daria Camilla, Banquy, Xavier, Blais, Bruno. **High-order stabilized matrix-free simulation of rotating mixing devices using the Mortar Element Method.** *arXiv preprint* arXiv:2608.27423, 2026.
-- Marquis, Oreste, Maier, Matthias, Blais, Bruno. **A discontinuous Petrov-Galerkin finite-element framework for the simulation of microwave-heated flows.** *arXiv preprint* arXiv:2609.03155, 2026.
 - Denner, Fabian, Campos, Bruna, Blais, Bruno. **QMOMKit: A C++ library for quadrature-based moment methods.** *arXiv preprint* arXiv:2610.36189, 2026.
 - Bouguezzoul, Mohamed Amine, Viggiano, Bianca, Blais, Bruno, Denner, Fabian. **A conditional quadrature method of moments for populations of oblate spheroidal particles.** *arXiv preprint* arXiv:2611.21487, 2026.
 - Elmestikawy, H., Chandran, A., Kandari, L., Hausmann, M., Blais, Bruno, van Wachem, B. **An equivariant hydrodynamic force model for volume-filtered Euler-Lagrange point-particle simulations.** *arXiv preprint* arXiv:2612.24156, 2026.
 
 ## Journal Publications
+
+### 2027
+
+- Marquis, Oreste, Maier, Matthias, Blais, Bruno. **A discontinuous Petrov–Galerkin finite-element framework for the simulation of microwave-heated flows.** *Computer Methods in Applied Mechanics and Engineering*, 465, 119693, 2027.
 
 ### 2026
 
