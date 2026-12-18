@@ -14,7 +14,7 @@ Browse our research publications of the last few years.
 **At a glance**
 
 - :material-file-document: **71** journal articles
-- :material-file-clock-outline: **6** preprints
+- :material-file-clock-outline: **7** preprints
 - :material-school: **5** PhD dissertations
 - :material-book-open-variant: **10** Master's theses
 
@@ -32,6 +32,7 @@ Browse our research publications of the last few years.
 - Denner, Fabian, Campos, Bruna, Blais, Bruno. **QMOMKit: A C++ library for quadrature-based moment methods.** *arXiv preprint* arXiv:2610.36189, 2026.
 - Bouguezzoul, Mohamed Amine, Viggiano, Bianca, Blais, Bruno, Denner, Fabian. **A conditional quadrature method of moments for populations of oblate spheroidal particles.** *arXiv preprint* arXiv:2611.21487, 2026.
 - Elmestikawy, H., Chandran, A., Kandari, L., Hausmann, M., Blais, Bruno, van Wachem, B. **An equivariant hydrodynamic force model for volume-filtered Euler-Lagrange point-particle simulations.** *arXiv preprint* arXiv:2612.24156, 2026.
+- Lamouche, Justin, Barbeau, Lucka, Blais, Bruno. **Acoustic focusing of millimetre-scale particles at finite Reynolds number.** *arXiv preprint* arXiv:2612.29335, 2026.
 
 ## Journal Publications
 
